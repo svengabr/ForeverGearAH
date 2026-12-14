@@ -13,6 +13,7 @@
 ## Dependencies: ForeverGear
 ## SavedVariables: ForeverGearAHDB
 ## X-License: GPL-3.0-or-later
+## X-Curse-Project-ID: 1874553
 
 ForeverGearAH.lua
 ForeverGearAH_Panel.lua
