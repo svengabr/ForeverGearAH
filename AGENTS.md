@@ -10,6 +10,7 @@ the auction house ("Je Slot" / "Einkaufsliste"). Product intent, principles and 
 
 - `ForeverGearAH.lua`: scoring, ranking, scan queue, auto filter, search repeat, slash commands (`/fgah`).
 - `ForeverGearAH_Panel.lua`: the side window.
+- `Shots.lua`: `/fgah shots`, the screenshots for the gallery (see "Gallery" below).
 - `Icon.tga`: addon list icon (64×64). Logo and icon are rendered from `media/logo-fg.html` (`?icon` for the small
   variant) and built on the ForeverGear medallion in `media/src/`, artwork by Loyftwa, used with permission.
 
@@ -43,9 +44,27 @@ In-game behavior can only be checked in the client; say so honestly.
 
 - **Scan test:** `luajit tests/scan_test.lua ForeverGearAH.lua <klein|gross|wiederholen>` runs the scan queue with
   stubbed WoW APIs (also in CI). Extend it when touching `Evaluate`, `Rerank`, `ScanQueue` or the search repeat.
+- **Shots test:** `luajit tests/shots_test.lua Shots.lua` runs `/fgah shots` with stubbed frames and timers (also in
+  CI): one picture per entry of `SHOTS`, everything put back afterwards and when the auction house closes mid-run.
 - **luacheck:** `.luacheckrc` lists every global the addon uses; add new globals there.
   Locally without a Lua install via Docker:
   `docker run --rm -v "$PWD:/data" -w /data ghcr.io/lunarmodules/luacheck .`
+
+## Gallery
+
+The README and CurseForge images in `media/gallery/` are real screenshots, made the same way as in the
+maintainer's other addons:
+
+1. In the game: open the auction house, search for weapons or armor, wait until the side window no longer says
+   "prüfe", move the mouse off the windows and type `/fgah shots`. A plain dark sheet covers the screen, frames other
+   addons hang on the auction house (extra tabs, mode bars) turn invisible for the run (`BLIZZARD_KEYS` in `Shots.lua`
+   lists what is Blizzard's), and three
+   pictures are taken two seconds apart: auction house with the side window, the side window alone per slot, and
+   the shopping list.
+2. `python media/gallery/gallery.py "<WoW folder>/_forever_/Screenshots"` (needs Pillow and numpy) copies the newest
+   run to `media/gallery/src/` (git-ignored) and builds `01-overview.jpg` and `02-views.jpg` (1920×1080).
+
+The picture names in `Shots.lua` (`SHOTS`) and in `gallery.py` must match.
 
 ## Release
 

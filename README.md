@@ -6,7 +6,7 @@ Finds the gear upgrades in the auction house of **World of Warcraft: Forever**. 
 
 Made for leveling alts: a few cheap upgrades on the way, without hovering over hundreds of items.
 
-![Per slot](https://raw.githubusercontent.com/svengabr/ForeverGearAH/refs/heads/main/media/gallery/01-per-slot.png)
+![The auction house with the side window per slot](https://raw.githubusercontent.com/svengabr/ForeverGearAH/refs/heads/main/media/gallery/01-overview.jpg)
 
 ## Requirements
 
@@ -44,7 +44,7 @@ Items like "… of the Monkey" can only be scored with their real item link, bec
 | `/fgah reset` | Check everything again |
 | `/fgah debug` | Print counts for the current list |
 
-![Weapons](https://raw.githubusercontent.com/svengabr/ForeverGearAH/refs/heads/main/media/gallery/02-weapons.png)
+![The side window per slot and as a shopping list](https://raw.githubusercontent.com/svengabr/ForeverGearAH/refs/heads/main/media/gallery/02-views.jpg)
 
 ## Credits
 

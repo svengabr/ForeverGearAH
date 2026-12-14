@@ -723,7 +723,10 @@ local function Hook()
   if cats and cats.SetSelectedCategory then
     hooksecurefunc(cats, "SetSelectedCategory", ApplyAutoFilter)
   end
-  AuctionHouseFrame:HookScript("OnHide", RestoreAutoFilter)
+  AuctionHouseFrame:HookScript("OnHide", function()
+    RestoreAutoFilter()
+    if NS.ShotsAbort then NS.ShotsAbort() end
+  end)
   -- Neue Ergebnisse, Scrollen: Blizzard ruft RefreshScrollFrame, dann sofort
   -- die ersten Items pruefen, nicht erst beim naechsten Tick
   local list = AuctionHouseFrame.BrowseResultsFrame and AuctionHouseFrame.BrowseResultsFrame.ItemList
@@ -950,6 +953,11 @@ SlashCmdList.FOREVERGEARAH = function(msg)
     if not ForeverGearAHDB.autoFilter then RestoreAutoFilter() end
     print("FGAH: Auto-Filter (benutzbar, Stufe -" .. AUTO_LEVEL_SPAN .. ") bei Waffen/Rüstungen: "
       .. (ForeverGearAHDB.autoFilter and "an" or "aus"))
+    return
+  end
+  if msg == "shots" then
+    -- /fgah shots: Bilder fuer die Galerie (Shots.lua)
+    if NS.TakeShots then NS.TakeShots() end
     return
   end
   if msg == "reset" then

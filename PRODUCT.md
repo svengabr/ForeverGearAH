@@ -37,7 +37,7 @@ It takes ForeverGear's own verdict per tracked spec (its upgrade threshold, perc
 Name "ForeverGear: Auction House Upgrades" (folder and slash command stay ForeverGearAH / `/fgah`). An unofficial companion: it extends ForeverGear (author Loyftwa) and uses ForeverGear's gold accent (#d79b35) for its own label. Item quality colors follow WoW conventions.
 
 ## Evidence on Hand
-Two real screenshots of the side window from the author's own play (media/gallery). No users or reviews yet. Don't invent any.
+Two real gallery images from the author's own play, made with /fgah shots and media/gallery/gallery.py: the auction house with the side window, and the side window per slot and as a shopping list. No users or reviews yet. Don't invent any.
 
 ## Product Principles
 1. Stay silent unless the search is about gear.
