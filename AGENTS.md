@@ -10,7 +10,8 @@ the auction house ("Je Slot" / "Einkaufsliste"). Product intent, principles and 
 
 - `ForeverGearAH.lua`: scoring, ranking, scan queue, auto filter, search repeat, slash commands (`/fgah`).
 - `ForeverGearAH_Panel.lua`: the side window.
-- `Icon.tga`: addon list icon (64×64, scaled down from `media/logo.png`).
+- `Icon.tga`: addon list icon (64×64). Logo and icon are rendered from `media/logo-fg.html` (`?icon` for the small
+  variant) and built on the ForeverGear medallion in `media/src/`, artwork by Loyftwa, used with permission.
 
 How scoring works: an invisible tooltip (`ForeverGearAHProbeTip`, owned by `WorldFrame`; ForeverGear skips tooltips
 named "scan"/"hidden") is filled per item key while ForeverGear is switched to its compact format for a moment, and

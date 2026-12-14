@@ -46,6 +46,10 @@ Items like "… of the Monkey" can only be scored with their real item link, bec
 
 ![Weapons](https://raw.githubusercontent.com/svengabr/ForeverGearAH/refs/heads/main/media/gallery/02-weapons.png)
 
+## Credits
+
+The logo is built on the ForeverGear artwork by Loyftwa, used with permission.
+
 ## About me
 
 I'm Sven. I've been a software developer for over 20 years, and I write and maintain my World of Warcraft addons in my free time. They are free and open source, and they will stay that way.
