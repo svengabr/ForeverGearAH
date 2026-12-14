@@ -1,0 +1,6 @@
+dist/
+*.zip
+CLAUDE.md
+.superpowers/
+docs/superpowers/
+.impeccable/questions/

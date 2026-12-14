@@ -1,0 +1,18 @@
+package-as: ForeverGearAH
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown
+
+ignore:
+  - .gitignore
+  - .luacheckrc
+  - .github
+  - .pkgmeta
+  - .impeccable
+  - media
+  - tests
+  - dist
+  - AGENTS.md
+  - CLAUDE.md
+  - PRODUCT.md

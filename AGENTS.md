@@ -1,0 +1,59 @@
+# AGENTS.md
+
+Notes for AI agents (Claude Code, Codex, Cursor …) working on ForeverGearAH ("ForeverGear: Auction House Upgrades").
+
+## What the addon does
+
+An unofficial companion for ForeverGear (author Loyftwa). In the auction house browse list it scores every weapon and
+armor piece with ForeverGear and shows the upgrades: colored top-5 rows in the Blizzard list and a side window next to
+the auction house ("Je Slot" / "Einkaufsliste"). Product intent, principles and decisions are in `PRODUCT.md`.
+
+- `ForeverGearAH.lua`: scoring, ranking, scan queue, auto filter, search repeat, slash commands (`/fgah`).
+- `ForeverGearAH_Panel.lua`: the side window.
+- `Icon.tga`: addon list icon (64×64, scaled down from `media/logo.png`).
+
+How scoring works: an invisible tooltip (`ForeverGearAHProbeTip`, owned by `WorldFrame`; ForeverGear skips tooltips
+named "scan"/"hidden") is filled per item key while ForeverGear is switched to its compact format for a moment, and
+the per-spec lines are read back. ForeverGear decides what is an upgrade; this addon has no stat weights.
+
+Things that look odd but are on purpose:
+
+- Items with an affix ("… der Magie") are scored only from a real link: the server's sample link
+  (`C_AuctionHouse.GetItemKeySampleLink`) or a mouseover on that row. A link built from the suffix number has the right
+  name but the stats of another tier, which gave wrong percentages. Never build such links.
+- The server sends sample links mostly on a second identical search, so the addon re-sends the player's last browse
+  query once (`C_AuctionHouse.SendBrowseQuery`, hooked to remember it), not through Blizzard's search button.
+- Scan order: never-scanned items, then items without a result yet, then re-checks of "no upgrade". Only real tooltip
+  scans count against the per-frame time budget. Breaking this order makes long lists stall ("prüfe 12/740").
+
+## Rules
+
+- **English in the repo** for new text: commit messages, `AGENTS.md`, `CHANGELOG.md`, `README.md`, workflow files and
+  new code comments. The existing Lua comments and the in-game texts are German (written before the repo); the UI is
+  German only for now.
+- Played and tested only on WoW: Forever (Interface 16001, Blizzard UI source: Gethe/wow-ui-source, branch `forever`).
+- Commit messages follow Conventional Commits (`feat:`, `fix:`, `chore:` …).
+- The README is also the **CurseForge project description**. After README changes, remind the maintainer to paste
+  it there by hand. Leave out the title and the logo there: the CurseForge page already shows them.
+
+## Checks
+
+In-game behavior can only be checked in the client; say so honestly.
+
+- **Scan test:** `luajit tests/scan_test.lua ForeverGearAH.lua <klein|gross|wiederholen>` runs the scan queue with
+  stubbed WoW APIs (also in CI). Extend it when touching `Evaluate`, `Rerank`, `ScanQueue` or the search repeat.
+- **luacheck:** `.luacheckrc` lists every global the addon uses; add new globals there.
+  Locally without a Lua install via Docker:
+  `docker run --rm -v "$PWD:/data" -w /data ghcr.io/lunarmodules/luacheck .`
+
+## Release
+
+Publishing is automatic via `.github/workflows/release.yml` (BigWigsMods/packager) to CurseForge and GitHub
+Releases (CurseForge project ID in the TOC as `## X-Curse-Project-ID`), **only on tags** `v*`, never on a plain push.
+
+1. Add the new version to `CHANGELOG.md` and commit.
+2. Create an annotated tag `vX.Y.Z` and push it; that starts the upload.
+
+Don't replace `## Version: @project-version@` by hand, the packager sets it from the tag. It sits in a `#@non-debug@`
+block so a source checkout shows `dev` instead of the raw placeholder.
+Tags and pushes only after the maintainer approves.

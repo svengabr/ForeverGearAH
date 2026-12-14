@@ -1,0 +1,18 @@
+## Interface: 16001
+## Title: ForeverGear: Auction House Upgrades
+## Notes: Shows which weapons and armor in the auction house are upgrades according to ForeverGear: per slot and as a shopping list. Unofficial companion for ForeverGear.
+## Notes-deDE: Zeigt, welche Waffen und Rüstungen im Auktionshaus laut ForeverGear Upgrades sind: je Slot und als Einkaufsliste. Inoffizielle Ergänzung zu ForeverGear.
+## Author: Ashtar Senior
+#@debug@
+## Version: dev
+#@end-debug@
+#@non-debug@
+# ## Version: @project-version@
+#@end-non-debug@
+## IconTexture: Interface\AddOns\ForeverGearAH\Icon
+## Dependencies: ForeverGear
+## SavedVariables: ForeverGearAHDB
+## X-License: GPL-3.0-or-later
+
+ForeverGearAH.lua
+ForeverGearAH_Panel.lua

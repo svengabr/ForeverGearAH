@@ -1,0 +1,43 @@
+{
+  "title": "ForeverGear AH: Seitenfenster neben dem Auktionshaus",
+  "question": "Drei Aufbauten für das neue Fenster rechts vom AH, alle in der Forever-UI. Welchen nehmen wir als Basis?",
+  "options": [
+    {
+      "id": "slot-groups",
+      "kind": "assigned",
+      "kicker": "THE ROLL",
+      "label": "A · Upgrades je Slot",
+      "thesis": "Wie die Charakteransicht: pro Slot das beste Angebot, aufklappbar zu weiteren Kandidaten.",
+      "palette": ["#0e0f12", "#ffd100", "#ff8000", "#a335ee", "#0070dd"],
+      "materials": ["Forever-Dark-Panel", "Qualitätsfarben", "Rang-Chips je Skillung"],
+      "viewport": "AH links mit farbigen Zeilen, rechts Slots in Gruppen Rüstung / Schmuck / Waffen mit Rang-Chips für DPS und Tank.",
+      "risk": "Bei vielen getrackten Skillungen werden die Chips pro Zeile eng.",
+      "html": ".impeccable/mocks/decision/slot-groups.html"
+    },
+    {
+      "id": "slot-matrix",
+      "kind": "dealt",
+      "label": "B · Slots × Skillungen",
+      "thesis": "Eine dichte Tabelle: Zeilen sind Slots, Spalten Skillungen, jede Zelle zeigt Platz und Gewinn.",
+      "palette": ["#0e0f12", "#ffd100", "#ff8000", "#a335ee", "#1eff00"],
+      "materials": ["Tabellenraster", "Farbzellen nach Rang"],
+      "viewport": "AH links unverändert, rechts eine Matrix mit Rangzellen; ein Klick auf eine Zelle springt in die Liste.",
+      "risk": "Pro Zelle passt nur das beste Item, Alternativen gibt es erst nach einem Klick.",
+      "html": ".impeccable/mocks/decision/slot-matrix.html"
+    },
+    {
+      "id": "shopping-list",
+      "kind": "dealt",
+      "label": "C · Einkaufsliste",
+      "thesis": "Je Slot das lohnendste Angebot, abhakbar, mit Summe gegen das Gold im Beutel.",
+      "palette": ["#0e0f12", "#ffd100", "#e6b422", "#0070dd", "#a335ee"],
+      "materials": ["Budgetleiste", "Haken zum Vormerken", "Gewinn pro Gold"],
+      "viewport": "AH links markiert, rechts Budget oben, darunter die Einkaufsliste nach Preis-Leistung.",
+      "risk": "Ein Überblick pro Slot ist es nur, solange ein Angebot je Slot reicht.",
+      "html": ".impeccable/mocks/decision/shopping-list.html"
+    }
+  ],
+  "reroll": true,
+  "buildPath": { "value": "code" },
+  "steer": true
+}

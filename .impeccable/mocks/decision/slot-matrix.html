@@ -1,0 +1,98 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>B · Slots × Skillungen</title><link href="https://fonts.googleapis.com/css2?family=Marcellus&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1440px;height:900px;overflow:hidden}
+body{background:radial-gradient(ellipse at 45% 35%,#8a6a42 0%,#6e5232 45%,#4a3720 100%);
+ font:14px/1.3 "PT Sans Narrow","Arial Narrow",sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+::selection{background:#ffd10055}
+/* Rahmen wie das Blizzard-AH: Holzrand, Steinflaeche, dunkles Titelband */
+.win{position:absolute;border-radius:6px;padding:5px;
+ background:linear-gradient(#7a5530,#4e3419);box-shadow:0 12px 28px #0009,inset 0 0 0 1px #2a1a0c}
+.inner{position:relative;width:100%;height:100%;border:1px solid #1a1008;border-radius:3px;
+ background:radial-gradient(ellipse at 50% 40%,#2c2a27,#1b1a18 70%);overflow:hidden}
+.title{font-family:Marcellus,serif;color:#ffd100;font-size:16px;text-align:center;height:30px;line-height:30px;
+ background:linear-gradient(#3a2615,#22150b);border-bottom:1px solid #000;letter-spacing:.02em}
+.x{position:absolute;right:4px;top:3px;width:24px;height:24px;border-radius:3px;background:linear-gradient(#b3140f,#6a0604);border:1px solid #ffd10088}
+.x:before,.x:after{content:"";position:absolute;left:10px;top:3px;width:3px;height:16px;background:#ffd100;transform:rotate(45deg)}
+.x:after{transform:rotate(-45deg)}
+.gold{color:#ffd100}.grey{color:#9d9d9d}.dim{color:#7a7a7e}
+.btn{display:inline-block;padding:3px 16px;border-radius:3px;font-family:Marcellus,serif;font-size:14px;color:#ffd100;
+ background:linear-gradient(#a3120c,#5c0705);border:1px solid #1a0000;box-shadow:inset 0 1px #e0504a66,0 0 0 1px #6b4a2a}
+.gbtn{display:inline-block;padding:3px 16px;border-radius:3px;font-family:Marcellus,serif;font-size:14px;color:#ffd100;
+ background:linear-gradient(#4a4a4d,#222224);border:1px solid #000;box-shadow:0 0 0 1px #6b4a2a}
+.tri{display:inline-block;width:0;height:0;border:5px solid transparent;border-left:7px solid #ffd100;margin-left:6px;vertical-align:-1px;border-right:0}
+.tab{display:inline-block;padding:3px 14px;border-radius:3px;font-family:Marcellus,serif;font-size:13px;color:#e8e8e8;
+ background:linear-gradient(#3c3c3f,#1e1e20);border:1px solid #000}
+.tab.on{color:#ffd100;box-shadow:0 0 0 1px #ffd100,0 0 6px #ffd10066}
+.ico{display:inline-block;width:20px;height:20px;border:1px solid;border-radius:2px;vertical-align:middle;
+ background:linear-gradient(135deg,#6b4c2c,#21170e);flex:none}
+.coin{font-weight:700;white-space:nowrap}.coin i{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 4px 0 2px;vertical-align:-1px}
+.cg i{background:radial-gradient(circle at 35% 35%,#fff3a0,#e0a91a 60%,#8a5a05)}
+.cs i{background:radial-gradient(circle at 35% 35%,#ffffff,#b9c2cb 60%,#5d6670)}
+/* AH */
+#ah{left:30px;top:70px;width:850px;height:700px}
+.portrait{position:absolute;left:-8px;top:-14px;width:62px;height:62px;border-radius:50%;
+ background:radial-gradient(circle at 50% 40%,#c49a72,#5a3a22 70%);border:3px solid #7a5530;box-shadow:0 0 0 2px #1a1008;z-index:2}
+.srch{display:flex;gap:10px;align-items:center;padding:10px 14px 8px 200px}
+.star{width:28px;height:28px;border-radius:3px;background:linear-gradient(#4a4a4d,#222224);border:1px solid #000;box-shadow:0 0 0 1px #6b4a2a}
+.box{background:#0b0b0b;border:1px solid #5a5048;border-radius:3px;padding:4px 10px;color:#7a7a7e;width:290px}
+.clr{display:inline-block;width:16px;height:16px;border-radius:50%;background:#8a0f0a;border:1px solid #ffd10099;margin-left:-14px;margin-top:-18px;position:relative}
+.ahbody{display:flex;height:calc(100% - 30px - 48px - 46px)}
+.cats{width:172px;padding:4px 6px 0 10px}
+.cats div{margin-bottom:4px;padding:3px 10px;border-radius:3px;color:#ffd100;font-family:Marcellus,serif;font-size:13px;
+ background:linear-gradient(#3a3a3d,#1d1d1f);border:1px solid #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cats .sub{margin-left:14px;color:#f0f0f0}
+.cats .sel{box-shadow:0 0 0 1px #ffd100,0 0 6px #ffd10066;color:#fff}
+.res{flex:1;margin:4px 12px 0 6px;background:#141414;border:1px solid #000;border-radius:2px;overflow:hidden}
+.res table{width:100%;border-collapse:collapse}
+.res th{color:#fff;font-weight:400;text-align:left;padding:3px 8px;font-size:13px;background:linear-gradient(#3a3a3d,#202022);border:1px solid #000}
+.res td{padding:0 8px;height:28px;font-size:15px}
+.res td.n{text-align:right}
+.res tr.mk td:first-child{box-shadow:inset 3px 0 var(--c)}
+.res tr.mk td{background:color-mix(in srgb,var(--c) 16%,transparent)}
+.tag{font-size:13px;font-weight:700;color:var(--c)}
+.foot{position:absolute;left:10px;right:12px;bottom:8px;display:flex;align-items:center;gap:10px}
+.money{width:162px;padding:3px 8px;background:#0b0b0b;border:1px solid #5a5048;border-radius:3px;text-align:right}
+.status{flex:1;text-align:center;font-size:13px;color:#e8e8e8}
+.tabsb{position:absolute;left:66px;top:776px;display:flex;gap:6px}
+.tabsb span{padding:5px 18px;font-family:Marcellus,serif;font-size:13px;color:#ffd100;border-radius:0 0 4px 4px;
+ background:linear-gradient(#2c2a27,#151413);border:1px solid #000;box-shadow:0 0 0 1px #6b4a2a}
+.tabsb span.on{box-shadow:0 0 0 2px #ffd100;color:#fff}
+/* Seitenfenster */
+#fg{left:892px;top:70px;width:520px;height:700px}
+.hint{position:absolute;left:30px;top:836px;width:1380px;color:#f3e6cf;font-size:14px;text-shadow:0 1px 2px #000}
+.hint b{color:#ffd100;font-weight:400;font-family:Marcellus,serif}
+
+.mx{width:calc(100% - 28px);margin:10px 14px;border-collapse:collapse}
+.mx th{font-family:Marcellus,serif;color:#ffd100;font-weight:400;font-size:12px;text-align:left;padding:4px 6px;border-bottom:1px solid #ffd10055}
+.mx th.c{text-align:center;width:84px}
+.mx td:last-child{white-space:nowrap;width:74px}
+.mx td{padding:0 4px;height:38px;border-bottom:1px solid #18181b}
+.mx td.sl{color:#9d9d9d;font-size:12px;width:70px}
+.mx td.it{max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell{display:flex;align-items:center;justify-content:center;gap:5px;height:28px;border-radius:2px;
+ background:color-mix(in srgb,var(--c) 18%,#0e0f12);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);color:var(--c);font-weight:700}
+.cell b{background:var(--c);color:#000;font-size:11px;width:14px;text-align:center;border-radius:1px}
+.cell.sel{outline:1px solid #ffd100;outline-offset:2px}
+.empty{text-align:center;color:#45454a}
+.leg{display:flex;gap:10px;padding:0 14px;font-size:12px;color:#9d9d9d;align-items:center}
+.leg span{display:inline-flex;align-items:center;gap:4px}.leg i{width:10px;height:10px;display:inline-block;border-radius:1px}
+.pfoot{position:absolute;bottom:0;left:0;right:0;padding:8px 14px;border-top:1px solid #2a2a2e;display:flex;justify-content:space-between;align-items:center;font-size:12px}
+</style></head><body>
+<div class="win" id="ah"><div class="portrait"></div><div class="inner"><div class="title">Auktionen durchsuchen</div><span class="x"></span>
+<div class="srch"><span class="star"></span><span class="box">Suchen</span><span style="flex:1"></span>
+<span class="gbtn">Filter<span class="tri"></span></span><span class="clr"></span><span class="btn">Suchen</span></div>
+<div class="ahbody"><div class="cats"><div>Waffen</div><div class="sel">Rüstung</div><div class="sub">Stoff</div>
+<div class="sub sel">Leder</div><div class="sub">Kette</div><div class="sub">Schmuck</div><div class="sub">Schilde</div>
+<div>Behälter</div><div>Verbrauchbare Gegens…</div><div>Handwerkswaren</div><div>Munition</div><div>Rezepte</div><div>Questgegenstände</div><div>Verschiedenes</div></div>
+<div class="res"><table><tr><th style="width:150px">Preis</th><th>Name</th><th style="width:64px">Stufe</th><th style="width:96px">Verfügbar</th></tr>
+<tr><td class="n"><span class="coin cg">88<i></i></span></td><td><span class="ico" style="border-color:#0070dd"></span> <span style="color:#0070dd">Teufelsaurierhandschuhe</span></td><td class="n">55</td><td class="n">1</td></tr><tr><td class="n"><span class="coin cg">140<i></i></span></td><td><span class="ico" style="border-color:#0070dd"></span> <span style="color:#0070dd">Teufelsauriergamaschen</span></td><td class="n">55</td><td class="n">1</td></tr><tr><td class="n"><span class="coin cg">42<i></i></span><span class="coin cs">10<i></i></span></td><td><span class="ico" style="border-color:#0070dd"></span> <span style="color:#0070dd">Kopfschutz des Ausweiders</span></td><td class="n">58</td><td class="n">1</td></tr><tr><td class="n"><span class="coin cg">18<i></i></span><span class="coin cs">75<i></i></span></td><td><span class="ico" style="border-color:#a335ee"></span> <span style="color:#a335ee">Schultern der Dunkelhaut</span></td><td class="n">57</td><td class="n">1</td></tr><tr><td class="n"><span class="coin cg">65<i></i></span></td><td><span class="ico" style="border-color:#a335ee"></span> <span style="color:#a335ee">Wildherzrobe</span></td><td class="n">60</td><td class="n">1</td></tr><tr><td class="n"><span class="coin cg">9<i></i></span><span class="coin cs">50<i></i></span></td><td><span class="ico" style="border-color:#1eff00"></span> <span style="color:#1eff00">Gürtel des Raubtiers</span></td><td class="n">52</td><td class="n">1</td></tr><tr><td class="n"><span class="coin cg">4<i></i></span><span class="coin cs">20<i></i></span></td><td><span class="ico" style="border-color:#1eff00"></span> <span style="color:#1eff00">Efeustoffhandschuhe der Beweglichkeit</span></td><td class="n">51</td><td class="n">1</td></tr><tr><td class="n"><span class="coin cg">6<i></i></span><span class="coin cs">80<i></i></span></td><td><span class="ico" style="border-color:#1eff00"></span> <span style="color:#1eff00">Wildlederstiefel des Affen</span></td><td class="n">53</td><td class="n">1</td></tr><tr><td class="n"><span class="coin cg">31<i></i></span></td><td><span class="ico" style="border-color:#0070dd"></span> <span style="color:#0070dd">Mondschattenwams</span></td><td class="n">59</td><td class="n">1</td></tr><tr><td class="n"><span class="coin cg">2<i></i></span><span class="coin cs">95<i></i></span></td><td><span class="ico" style="border-color:#1eff00"></span> <span style="color:#1eff00">Armschienen des Waldläufers</span></td><td class="n">50</td><td class="n">1</td></tr></table></div></div>
+<div class="foot"><span class="money"><span class="coin cg">249<i></i></span><span class="coin cs">18<i></i></span></span><span class="status">Auto-Filter: nur benutzbare, Stufe 50–60</span></div></div></div>
+<div class="tabsb"><span class="on">Kaufen</span><span>Verkaufen</span><span>Auktionen</span><span>Einkaufen</span><span>Verkaufen</span><span>Unterboten</span><span>Auctionator</span></div>
+<div class="win" id="fg"><div class="inner"><div class="title">ForeverGear · Slots × Skillungen</div>
+<table class="mx"><tr><th>Slot</th><th>Bestes Angebot</th><th class="c">Wildheit DPS</th><th class="c">Wildheit Tank</th><th style="text-align:right">Preis</th></tr>
+<tr><td class="sl">Kopf</td><td class="it"><span class="ico" style="border-color:#0070dd;width:16px;height:16px"></span> <span style="color:#0070dd">Kopfschutz des Ausweiders</span></td><td><span class="cell" style="--c:#0070dd"><b>3</b>+14.2%</span></td><td><span class="cell" style="--c:#1eff00"><b>4</b>+6.1%</span></td><td style="text-align:right"><span class="coin cg">42<i></i></span><span class="coin cs">10<i></i></span></td></tr><tr><td class="sl">Schultern</td><td class="it"><span class="ico" style="border-color:#0070dd;width:16px;height:16px"></span> <span style="color:#0070dd">Schultern der Dunkelhaut</span></td><td><span class="cell" style="--c:#0070dd"><b>3</b>+8.7%</span></td><td><span class="cell" style="--c:#ff8000"><b>1</b>+11.3%</span></td><td style="text-align:right"><span class="coin cg">18<i></i></span><span class="coin cs">75<i></i></span></td></tr><tr><td class="sl">Brust</td><td class="it"><span class="ico" style="border-color:#0070dd;width:16px;height:16px"></span> <span style="color:#0070dd">Wildherzrobe</span></td><td class="empty">–</td><td><span class="cell" style="--c:#1eff00"><b>4</b>+3.4%</span></td><td style="text-align:right"><span class="coin cg">65<i></i></span></td></tr><tr><td class="sl">Handgelenke</td><td class="it"><span class="dim">kein Upgrade</span></td><td class="empty">–</td><td class="empty">–</td><td style="text-align:right"></td></tr><tr><td class="sl">Hände</td><td class="it"><span class="ico" style="border-color:#0070dd;width:16px;height:16px"></span> <span style="color:#0070dd">Teufelsaurierhandschuhe</span></td><td><span class="cell sel" style="--c:#ff8000"><b>1</b>+21.5%</span></td><td><span class="cell" style="--c:#0070dd"><b>3</b>+9.0%</span></td><td style="text-align:right"><span class="coin cg">88<i></i></span></td></tr><tr><td class="sl">Taille</td><td class="it"><span class="ico" style="border-color:#0070dd;width:16px;height:16px"></span> <span style="color:#0070dd">Gürtel des Raubtiers</span></td><td><span class="cell" style="--c:#d9d9d9"><b>5</b>+4.1%</span></td><td class="empty">–</td><td style="text-align:right"><span class="coin cg">9<i></i></span><span class="coin cs">50<i></i></span></td></tr><tr><td class="sl">Beine</td><td class="it"><span class="ico" style="border-color:#0070dd;width:16px;height:16px"></span> <span style="color:#0070dd">Teufelsauriergamaschen</span></td><td><span class="cell" style="--c:#a335ee"><b>2</b>+18.9%</span></td><td><span class="cell" style="--c:#a335ee"><b>2</b>+12.4%</span></td><td style="text-align:right"><span class="coin cg">140<i></i></span></td></tr><tr><td class="sl">Füße</td><td class="it"><span class="dim">kein Upgrade</span></td><td class="empty">–</td><td class="empty">–</td><td style="text-align:right"></td></tr><tr><td class="sl">Rücken</td><td class="it"><span class="ico" style="border-color:#0070dd;width:16px;height:16px"></span> <span style="color:#0070dd">Umhang der Beweglichkeit</span></td><td><span class="cell" style="--c:#1eff00"><b>4</b>+5.2%</span></td><td class="empty">–</td><td style="text-align:right"><span class="coin cg">3<i></i></span><span class="coin cs">40<i></i></span></td></tr><tr><td class="sl">Finger</td><td class="it"><span class="ico" style="border-color:#0070dd;width:16px;height:16px"></span> <span style="color:#0070dd">Ring des Rudelführers</span></td><td class="empty">–</td><td><span class="cell" style="--c:#d9d9d9"><b>5</b>+2.9%</span></td><td style="text-align:right"><span class="coin cg">14<i></i></span></td></tr><tr><td class="sl">Zweihand</td><td class="it"><span class="ico" style="border-color:#0070dd;width:16px;height:16px"></span> <span style="color:#0070dd">Großer Stab des Bären</span></td><td class="empty">–</td><td><span class="cell" style="--c:#d9d9d9"><b>5</b>+7.7%</span></td><td style="text-align:right"><span class="coin cg">24<i></i></span></td></tr></table>
+<div class="leg">Platz je Skillung: <span><i style="background:#ff8000"></i>1</span><span><i style="background:#a335ee"></i>2</span><span><i style="background:#0070dd"></i>3</span><span><i style="background:#1eff00"></i>4</span><span><i style="background:#d9d9d9"></i>5</span></div>
+<div class="pfoot"><span class="grey">Klick auf eine Zelle zeigt den Slot links in der Liste</span><span class="btn">Preis-Leistung</span></div></div></div>
+<p class="hint"><b>B · Slots × Skillungen</b> — eine dichte Tabelle: Zeilen sind Slots, Spalten deine Skillungen, jede Zelle zeigt Platz und Gewinn. Die Blizzard-Liste bleibt unangetastet, alles läuft im Seitenfenster.</p>
+</body></html>
