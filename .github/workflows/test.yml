@@ -23,3 +23,4 @@ jobs:
             luajit tests/scan_test.lua ForeverGearAH.lua "$scenario"
           done
           luajit tests/shots_test.lua Shots.lua
+          luajit tests/panel_test.lua ForeverGearAH.lua ForeverGearAH_Panel.lua

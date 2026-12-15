@@ -46,6 +46,9 @@ In-game behavior can only be checked in the client; say so honestly.
   stubbed WoW APIs (also in CI). Extend it when touching `Evaluate`, `Rerank`, `ScanQueue` or the search repeat.
 - **Shots test:** `luajit tests/shots_test.lua Shots.lua` runs `/fgah shots` with stubbed frames and timers (also in
   CI): one picture per entry of `SHOTS`, everything put back afterwards and when the auction house closes mid-run.
+- **Panel test:** `luajit tests/panel_test.lua ForeverGearAH.lua ForeverGearAH_Panel.lua` checks when the side window
+  shows (also in CI): on by default after a gear search, X only until the next visit, `/fgah panel` never turns off a
+  window the player can't see.
 - **luacheck:** `.luacheckrc` lists every global the addon uses; add new globals there.
   Locally without a Lua install via Docker:
   `docker run --rm -v "$PWD:/data" -w /data ghcr.io/lunarmodules/luacheck .`

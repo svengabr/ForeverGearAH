@@ -551,8 +551,17 @@ end
 
 local RefreshList -- weiter unten definiert
 
+-- The side window is on by default. Only /fgah panel turns it off for good
+-- (ForeverGearAHDB.panelOff); its X closes it until the AH is opened again.
+local panelClosed = false
+
 local function UpdatePanelShown()
-  if NS.Panel then NS.Panel:SetShown(gearActive and ForeverGearAHDB.panel ~= false) end
+  if NS.Panel then NS.Panel:SetShown(gearActive and not panelClosed and not ForeverGearAHDB.panelOff) end
+end
+
+function NS.ClosePanel()
+  panelClosed = true
+  UpdatePanelShown()
 end
 
 -- Prueft, ob die aktuelle Liste Waffen/Ruestungen enthaelt.
@@ -710,7 +719,7 @@ local function Hook()
   hooked = true
   if NS.Panel then
     NS.Panel:Create(AuctionHouseFrame)
-    NS.Panel:SetShown(gearActive and ForeverGearAHDB.panel ~= false)
+    UpdatePanelShown()
   end
   if C_AuctionHouse.SendBrowseQuery then
     hooksecurefunc(C_AuctionHouse, "SendBrowseQuery", OnBrowseQuery)
@@ -725,6 +734,8 @@ local function Hook()
   end
   AuctionHouseFrame:HookScript("OnHide", function()
     RestoreAutoFilter()
+    panelClosed = false
+    UpdatePanelShown()
     if NS.ShotsAbort then NS.ShotsAbort() end
   end)
   -- Neue Ergebnisse, Scrollen: Blizzard ruft RefreshScrollFrame, dann sofort
@@ -767,6 +778,7 @@ f:SetScript("OnEvent", function(_, event, arg1)
       ForeverGearAHDB.suffixBonus = nil -- alt (<= 0.5.5): geratene Affix-Zuordnungen, oft falsche Stufe
       ForeverGearAHDB.onlyUpgrades = nil -- alt (<= 0.6.1): Filter-Button im AH, Liste jetzt im Seitenfenster
       ForeverGearAHDB.rankStrength = nil -- alt (<= 0.6.1): Rang-Button, folgt jetzt der Sortierung im Seitenfenster
+      ForeverGearAHDB.panel = nil -- old (<= 1.0.0): "off" was also saved by the X and by typing /fgah panel to open it
       -- echte AH-Mouseover mitlesen: liefert den richtigen Link inkl. Bonus.
       -- Egal wie das AH den Tooltip fuellt: wir nehmen den Link aus den
       -- Tooltip-Daten und die Variante aus der Zeile unter der Maus.
@@ -943,9 +955,22 @@ SlashCmdList.FOREVERGEARAH = function(msg)
     return
   end
   if msg == "panel" then
-    ForeverGearAHDB.panel = ForeverGearAHDB.panel == false
-    if NS.Panel then NS.Panel:SetShown(gearActive and ForeverGearAHDB.panel) end
-    print("FGAH: Seitenfenster " .. (ForeverGearAHDB.panel and "an" or "aus"))
+    -- only a window the player can see is turned off: typed to open it, the
+    -- command must never do the opposite
+    if NS.Panel and NS.Panel:IsVisible() then
+      ForeverGearAHDB.panelOff = true
+      UpdatePanelShown()
+      print("FGAH: Seitenfenster aus. /fgah panel holt es zurück.")
+      return
+    end
+    ForeverGearAHDB.panelOff = nil
+    panelClosed = false
+    UpdatePanelShown()
+    if NS.Panel and NS.Panel:IsVisible() then
+      print("FGAH: Seitenfenster an")
+    else
+      print("FGAH: Seitenfenster an. Es erscheint im Auktionshaus nach einer Suche nach Waffen oder Rüstung.")
+    end
     return
   end
   if msg == "filter" then

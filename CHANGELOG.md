@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.1
+
+- Fixed: the side window could stay off for good. Its X now closes it only until you open the auction house again, and `/fgah panel` turns it off only while you can see it. If it was off before this update, it is on again.
+- New: `/fgah shots` takes the gallery screenshots.
+
 ## 1.0.0
 
 - Initial release: shows which weapons and armor in the auction house are upgrades according to ForeverGear, for every spec ForeverGear tracks.

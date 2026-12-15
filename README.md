@@ -36,7 +36,7 @@ Items like "… of the Monkey" can only be scored with their real item link, bec
 | Command | What it does |
 | --- | --- |
 | `/fgah` | Turn the markings in the auction house list on or off |
-| `/fgah panel` | Show or hide the side window |
+| `/fgah panel` | Show the side window, or turn it off while it is visible |
 | `/fgah reserve 50` | Keep 50 gold in your bags for the shopping list |
 | `/fgah filter` | Turn the automatic search filter on or off |
 | `/fgah repeat` | Turn the automatic second search on or off |

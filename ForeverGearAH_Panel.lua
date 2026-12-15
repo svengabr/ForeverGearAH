@@ -545,9 +545,8 @@ function Panel:Create(parent)
   if frame.SetTitle then frame:SetTitle("ForeverGear") elseif frame.TitleText then frame.TitleText:SetText("ForeverGear") end
   if frame.CloseButton then
     frame.CloseButton:SetScript("OnClick", function()
-      DB().panel = false
-      frame:Hide()
-      print("FGAH: Seitenfenster aus. /fgah panel holt es zurück.")
+      NS.ClosePanel()
+      print("FGAH: Seitenfenster geschlossen, beim nächsten Öffnen des Auktionshauses ist es wieder da. /fgah panel holt es sofort zurück.")
     end)
   end
   frame.Inset:ClearAllPoints()
@@ -648,6 +647,8 @@ function Panel:Create(parent)
 
   frame:Hide()
 end
+
+function Panel:IsVisible() return frame ~= nil and frame:IsVisible() end
 
 function Panel:SetShown(show)
   if not frame then return end
