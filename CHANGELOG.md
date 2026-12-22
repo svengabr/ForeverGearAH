@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+- New: the interface is in English. On a German client it stays in German. Thanks to danthatdanohman for asking!
+
 ## 1.0.1
 
 - Fixed: the side window could stay off for good. Its X now closes it only until you open the auction house again, and `/fgah panel` turns it off only while you can see it. If it was off before this update, it is on again.
