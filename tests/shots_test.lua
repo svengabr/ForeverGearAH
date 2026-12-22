@@ -81,6 +81,8 @@ local NS = {
   IsGearActive = function() return gear end,
   Panel = { Refresh = function() refreshed = refreshed + 1 end },
 }
+GetLocale = function() return "enUS" end
+assert(loadfile("Locale.lua"))("ForeverGearAH", NS)
 assert(loadfile(file))("ForeverGearAH", NS)
 local SHOTS = NS.SHOTS
 check(type(SHOTS) == "table" and #SHOTS == 3, "three shots")
@@ -89,7 +91,7 @@ check(type(SHOTS) == "table" and #SHOTS == 3, "three shots")
 NS.TakeShots()
 RunTimers(100)
 check(#pictures == 0, "no pictures while checking")
-check(printed[#printed]:find("prüfe", 1, true) ~= nil, "says to wait for the check: " .. tostring(printed[#printed]))
+check(printed[#printed]:find("checking", 1, true) ~= nil, "says to wait for the check: " .. tostring(printed[#printed]))
 
 -- refuses without the auction house
 NS.stats.done = 100

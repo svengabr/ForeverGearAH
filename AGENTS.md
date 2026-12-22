@@ -26,13 +26,14 @@ Things that look odd but are on purpose:
 - The server sends sample links mostly on a second identical search, so the addon re-sends the player's last browse
   query once (`C_AuctionHouse.SendBrowseQuery`, hooked to remember it), not through Blizzard's search button.
 - Scan order: never-scanned items, then items without a result yet, then re-checks of "no upgrade". Only real tooltip
-  scans count against the per-frame time budget. Breaking this order makes long lists stall ("prüfe 12/740").
+  scans count against the per-frame time budget. Breaking this order makes long lists stall ("checking 12/740").
 
 ## Rules
 
 - **English in the repo** for new text: commit messages, `AGENTS.md`, `CHANGELOG.md`, `README.md`, workflow files and
-  new code comments. The existing Lua comments and the in-game texts are German (written before the repo); the UI is
-  German only for now.
+  new code comments. The existing Lua comments are German (written before the repo).
+- In-game texts are English in the code as `L["..."]`; `Locale.lua` (loads first) holds the German ones. A new text
+  needs its German line there, `tests/locale_test.lua` checks that.
 - Played and tested only on WoW: Forever (Interface 16001, Blizzard UI source: Gethe/wow-ui-source, branch `forever`).
 - Commit messages follow Conventional Commits (`feat:`, `fix:`, `chore:` …).
 - The README is also the **CurseForge project description**. After README changes, remind the maintainer to paste
@@ -49,6 +50,7 @@ In-game behavior can only be checked in the client; say so honestly.
 - **Panel test:** `luajit tests/panel_test.lua ForeverGearAH.lua ForeverGearAH_Panel.lua` checks when the side window
   shows (also in CI): on by default after a gear search, X only until the next visit, `/fgah panel` never turns off a
   window the player can't see.
+- **Locale test:** `luajit tests/locale_test.lua` compares the texts in the code with `Locale.lua` (also in CI).
 - **luacheck:** `.luacheckrc` lists every global the addon uses; add new globals there.
   Locally without a Lua install via Docker:
   `docker run --rm -v "$PWD:/data" -w /data ghcr.io/lunarmodules/luacheck .`

@@ -26,6 +26,7 @@ read_globals = {
   "GameTooltip",
   "GameTooltip_Hide",
   "GetInventoryItemLink",
+  "GetLocale",
   "GetMoney",
   "GetMoneyString",
   "GetTime",

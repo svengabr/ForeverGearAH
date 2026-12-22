@@ -24,3 +24,4 @@ jobs:
           done
           luajit tests/shots_test.lua Shots.lua
           luajit tests/panel_test.lua ForeverGearAH.lua ForeverGearAH_Panel.lua
+          luajit tests/locale_test.lua

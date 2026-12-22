@@ -1,10 +1,11 @@
 -- /fgah shots: takes the screenshots the gallery images are made from (media/gallery/gallery.py picks them up from
 -- the game's Screenshots folder). It uses the player's own search: open the auction house, search for weapons or
--- armor, wait until the side window no longer says "prüfe", then type /fgah shots.
+-- armor, wait until the side window no longer says "checking", then type /fgah shots.
 -- A plain dark sheet covers the whole screen, the auction house and the side window sit in front of it, so the
 -- pictures show nothing else and gallery.py finds the windows by looking for what is not sheet.
 -- The game names a screenshot after the second it was taken in, so the pictures are two seconds apart.
 local _, NS = ...
+local L = NS.L
 
 local STEP = 2 -- seconds per picture: shown, one second to settle, the picture, one second to the next
 local running -- number of the run in progress; timers of an earlier, stopped run see a different one
@@ -118,15 +119,15 @@ NS.SHOTS = SHOTS
 -- Why a run can't start now, or nil.
 local function Blocker()
   local ah = AuctionHouseFrame
-  if not (ah and ah:IsShown()) then return "erst das Auktionshaus öffnen und nach Waffen oder Rüstung suchen." end
-  if not rawget(_G, "Screenshot") then return "dieser Client hat kein Screenshot()." end
+  if not (ah and ah:IsShown()) then return L["open the auction house first and search for weapons or armor."] end
+  if not rawget(_G, "Screenshot") then return L["this client has no Screenshot()."] end
   local panel = PanelFrame()
   if not (NS.IsGearActive() and panel and panel:IsShown()) then
-    return "das Seitenfenster ist nicht zu sehen. Nach Waffen oder Rüstung suchen (und /fgah panel, falls es aus ist)."
+    return L["the side window is not visible. Search for weapons or armor (and /fgah panel if it is off)."]
   end
   local s = NS.stats
-  if s.done + (s.waiting or 0) < s.total then return "die Liste wird noch geprüft, warte, bis \"prüfe\" weg ist." end
-  if #NS.upgrades == 0 then return "diese Suche hat keine Upgrades, es gibt nichts zu zeigen." end
+  if s.done + (s.waiting or 0) < s.total then return L["the list is still being checked, wait until \"checking\" is gone."] end
+  if #NS.upgrades == 0 then return L["this search has no upgrades, there is nothing to show."] end
 end
 
 local function Restore()
@@ -158,12 +159,11 @@ function NS.TakeShots()
   -- the "screen captured" line of one picture would be in the next one
   local status = rawget(_G, "ActionStatus")
   if status and status.UnregisterEvent then status:UnregisterEvent("SCREENSHOT_SUCCEEDED") end
-  Print(("%d Bilder, etwa %d Sekunden. Maus aus den Fenstern nehmen und dort lassen."):format(#SHOTS, #SHOTS * STEP))
+  Print((L["%d pictures, about %d seconds. Move the mouse out of the windows and leave it there."]):format(#SHOTS, #SHOTS * STEP))
   Backdrop(true)
   local ok, hidden = pcall(Foreign, true)
   if ok and hidden and #hidden > 0 then
-    Print(("blende %d %s anderer Addons am Auktionshaus aus: %s"):format(#hidden, #hidden == 1 and "Teil" or "Teile",
-      table.concat(hidden, ", ")))
+    Print((L["hiding %d parts of other addons on the auction house: %s"]):format(#hidden, table.concat(hidden, ", ")))
   end
   for index, shot in ipairs(SHOTS) do
     C_Timer.After((index - 1) * STEP, function()
@@ -180,7 +180,7 @@ function NS.TakeShots()
   C_Timer.After(#SHOTS * STEP, function()
     if running ~= run then return end
     Restore()
-    Print("fertig. Galerie bauen mit: python media/gallery/gallery.py \"<Screenshots-Ordner>\"")
+    Print(L["done. Build the gallery with: python media/gallery/gallery.py \"<Screenshots folder>\""])
   end)
 end
 
@@ -188,5 +188,5 @@ end
 function NS.ShotsAbort()
   if not running then return end
   Restore()
-  Print("abgebrochen, das Auktionshaus wurde geschlossen.")
+  Print(L["stopped, the auction house was closed."])
 end

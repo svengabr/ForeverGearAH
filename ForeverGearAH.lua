@@ -16,6 +16,7 @@
 -- 2 episch (lila), 3 selten (blau), 4 gruen, alle weiteren Upgrades grau.
 
 local ADDON, NS = ...
+local L = NS.L
 
 local cache = {}       -- keyString -> result table | false
 local negTries = {}    -- keyString -> Anzahl Versuche mit "kein Upgrade"
@@ -932,25 +933,25 @@ SlashCmdList.FOREVERGEARAH = function(msg)
   end
   if msg == "pos" then
     ForeverGearAHDB.textInName = not ForeverGearAHDB.textInName
-    print("FGAH: Anzeige " .. (ForeverGearAHDB.textInName and "in der Namensspalte" or "in der Spalte Verfuegbar"))
+    print(L["FGAH: label "] .. (ForeverGearAHDB.textInName and L["in the name column"] or L["in the Available column"]))
     RefreshList()
     return
   end
   if msg == "repeat" then
     ForeverGearAHDB.autoRepeat = ForeverGearAHDB.autoRepeat == false
-    print("FGAH: Suche einmal wiederholen, wenn Affix-Items ohne Link bleiben: "
-      .. (ForeverGearAHDB.autoRepeat and "an" or "aus"))
+    print(L["FGAH: repeat the search once when affix items stay without a link: "]
+      .. (ForeverGearAHDB.autoRepeat and L["on"] or L["off"]))
     return
   end
   if msg == "full" then
     ForeverGearAHDB.fullList = ForeverGearAHDB.fullList == false
-    print("FGAH: ganze Liste automatisch nachladen: " .. (ForeverGearAHDB.fullList and "an" or "aus"))
+    print(L["FGAH: load the whole list automatically: "] .. (ForeverGearAHDB.fullList and L["on"] or L["off"]))
     return
   end
   local reserve = msg:match("^reserve%s+(%d+)$")
   if reserve then
     ForeverGearAHDB.reserve = tonumber(reserve)
-    print(("FGAH: Einkaufsliste lässt %dg im Beutel"):format(ForeverGearAHDB.reserve))
+    print((L["FGAH: the shopping list leaves %dg in your bags"]):format(ForeverGearAHDB.reserve))
     if NS.Panel then NS.Panel:Refresh() end
     return
   end
@@ -960,24 +961,24 @@ SlashCmdList.FOREVERGEARAH = function(msg)
     if NS.Panel and NS.Panel:IsVisible() then
       ForeverGearAHDB.panelOff = true
       UpdatePanelShown()
-      print("FGAH: Seitenfenster aus. /fgah panel holt es zurück.")
+      print(L["FGAH: side window off. /fgah panel brings it back."])
       return
     end
     ForeverGearAHDB.panelOff = nil
     panelClosed = false
     UpdatePanelShown()
     if NS.Panel and NS.Panel:IsVisible() then
-      print("FGAH: Seitenfenster an")
+      print(L["FGAH: side window on"])
     else
-      print("FGAH: Seitenfenster an. Es erscheint im Auktionshaus nach einer Suche nach Waffen oder Rüstung.")
+      print(L["FGAH: side window on. It appears in the auction house after a search for weapons or armor."])
     end
     return
   end
   if msg == "filter" then
     ForeverGearAHDB.autoFilter = ForeverGearAHDB.autoFilter == false
     if not ForeverGearAHDB.autoFilter then RestoreAutoFilter() end
-    print("FGAH: Auto-Filter (benutzbar, Stufe -" .. AUTO_LEVEL_SPAN .. ") bei Waffen/Rüstungen: "
-      .. (ForeverGearAHDB.autoFilter and "an" or "aus"))
+    print(L["FGAH: auto filter (usable, level -%d) for weapons and armor: "]:format(AUTO_LEVEL_SPAN)
+      .. (ForeverGearAHDB.autoFilter and L["on"] or L["off"]))
     return
   end
   if msg == "shots" then
@@ -987,10 +988,10 @@ SlashCmdList.FOREVERGEARAH = function(msg)
   end
   if msg == "reset" then
     Invalidate()
-    print("FGAH: Cache geleert")
+    print(L["FGAH: cache cleared"])
     return
   end
   ForeverGearAHDB.enabled = not ForeverGearAHDB.enabled
-  print("|cff33ff99ForeverGear AH|r: " .. (ForeverGearAHDB.enabled and "an" or "aus"))
+  print("|cff33ff99ForeverGear AH|r: " .. (ForeverGearAHDB.enabled and L["on"] or L["off"]))
   RefreshList()
 end

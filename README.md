@@ -12,14 +12,14 @@ Made for leveling alts: a few cheap upgrades on the way, without hovering over h
 
 - ForeverGear (by Loyftwa) with at least one tracked spec. This addon only shows what ForeverGear decides; it has no stat weights of its own.
 - This is an unofficial companion addon. It is not made by the author of ForeverGear.
-- The interface is in German for now.
+- The interface is in English, and in German on a German client.
 
 ## Usage
 
 Open the auction house, pick a weapon or armor category (or search by name) and click **Search**. A window opens next to the auction house:
 
-- **Je Slot** (per slot): for every slot with an upgrade, what you wear now and the best offers, with gain, price and gain per gold. Sort by **Preis-Leistung** (value for money, default) or **Stärke** (strength). With several specs you can filter by spec.
-- **Einkaufsliste** (shopping list): the most worthwhile offer per slot, marked for purchase up to the gold in your bags. **Nächstes kaufen** opens the next one.
+- **Per slot**: for every slot with an upgrade, what you wear now and the best offers, with gain, price and gain per gold. Sort by **Value** (value for money, default) or **Strength**. With several specs you can filter by spec.
+- **Shopping list**: the most worthwhile offer per slot, marked for purchase up to the gold in your bags. **Buy next** opens the next one.
 
 Click an offer to open it in the auction house. The top 5 offers per spec are also marked in color in the auction house list.
 

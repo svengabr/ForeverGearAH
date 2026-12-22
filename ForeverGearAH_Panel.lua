@@ -10,6 +10,7 @@
 -- Klick auf ein Angebot oeffnet es im AH wie ein Klick in der Blizzard-Liste.
 
 local _, NS = ...
+local L = NS.L
 
 local Panel = {}
 NS.Panel = Panel
@@ -29,29 +30,29 @@ local GOLD = { 1, 0.82, 0 }
 
 -- equipLoc -> Slot (Name, Gruppe, Reihenfolge, Inventarslots fuer "traegst")
 local SLOTS = {
-  INVTYPE_HEAD = { "Kopf", 1, 1, { 1 } },
-  INVTYPE_SHOULDER = { "Schultern", 1, 2, { 3 } },
-  INVTYPE_CLOAK = { "Rücken", 1, 3, { 15 } },
-  INVTYPE_CHEST = { "Brust", 1, 4, { 5 } },
-  INVTYPE_ROBE = { "Brust", 1, 4, { 5 } },
-  INVTYPE_WRIST = { "Handgelenke", 1, 5, { 9 } },
-  INVTYPE_HAND = { "Hände", 1, 6, { 10 } },
-  INVTYPE_WAIST = { "Taille", 1, 7, { 6 } },
-  INVTYPE_LEGS = { "Beine", 1, 8, { 7 } },
-  INVTYPE_FEET = { "Füße", 1, 9, { 8 } },
-  INVTYPE_NECK = { "Hals", 2, 10, { 2 } },
-  INVTYPE_FINGER = { "Finger", 2, 11, { 11, 12 } },
-  INVTYPE_TRINKET = { "Schmuckstück", 2, 12, { 13, 14 } },
-  INVTYPE_2HWEAPON = { "Zweihand", 3, 13, { 16 } },
-  INVTYPE_WEAPON = { "Einhand", 3, 14, { 16, 17 } },
-  INVTYPE_WEAPONMAINHAND = { "Haupthand", 3, 15, { 16 } },
-  INVTYPE_WEAPONOFFHAND = { "Nebenhand", 3, 16, { 17 } },
-  INVTYPE_SHIELD = { "Nebenhand", 3, 16, { 17 } },
-  INVTYPE_HOLDABLE = { "Nebenhand", 3, 16, { 17 } },
-  INVTYPE_RANGED = { "Distanz", 3, 17, { 18 } },
-  INVTYPE_RANGEDRIGHT = { "Distanz", 3, 17, { 18 } },
-  INVTYPE_THROWN = { "Distanz", 3, 17, { 18 } },
-  INVTYPE_RELIC = { "Relikt", 3, 18, { 18 } },
+  INVTYPE_HEAD = { L["Head"], 1, 1, { 1 } },
+  INVTYPE_SHOULDER = { L["Shoulders"], 1, 2, { 3 } },
+  INVTYPE_CLOAK = { L["Back"], 1, 3, { 15 } },
+  INVTYPE_CHEST = { L["Chest"], 1, 4, { 5 } },
+  INVTYPE_ROBE = { L["Chest"], 1, 4, { 5 } },
+  INVTYPE_WRIST = { L["Wrists"], 1, 5, { 9 } },
+  INVTYPE_HAND = { L["Hands"], 1, 6, { 10 } },
+  INVTYPE_WAIST = { L["Waist"], 1, 7, { 6 } },
+  INVTYPE_LEGS = { L["Legs"], 1, 8, { 7 } },
+  INVTYPE_FEET = { L["Feet"], 1, 9, { 8 } },
+  INVTYPE_NECK = { L["Neck"], 2, 10, { 2 } },
+  INVTYPE_FINGER = { L["Finger"], 2, 11, { 11, 12 } },
+  INVTYPE_TRINKET = { L["Trinket"], 2, 12, { 13, 14 } },
+  INVTYPE_2HWEAPON = { L["Two-Hand"], 3, 13, { 16 } },
+  INVTYPE_WEAPON = { L["One-Hand"], 3, 14, { 16, 17 } },
+  INVTYPE_WEAPONMAINHAND = { L["Main Hand"], 3, 15, { 16 } },
+  INVTYPE_WEAPONOFFHAND = { L["Off Hand"], 3, 16, { 17 } },
+  INVTYPE_SHIELD = { L["Off Hand"], 3, 16, { 17 } },
+  INVTYPE_HOLDABLE = { L["Off Hand"], 3, 16, { 17 } },
+  INVTYPE_RANGED = { L["Ranged"], 3, 17, { 18 } },
+  INVTYPE_RANGEDRIGHT = { L["Ranged"], 3, 17, { 18 } },
+  INVTYPE_THROWN = { L["Ranged"], 3, 17, { 18 } },
+  INVTYPE_RELIC = { L["Relic"], 3, 18, { 18 } },
 }
 
 local frame, scroll, content, statusText
@@ -253,7 +254,7 @@ local function GetRow(i)
       end
       pcall(GameTooltip.SetItemKey, GameTooltip, k.itemID, k.itemLevel or 0, k.itemSuffix or 0, reqLevel)
     end
-    GameTooltip:AddLine("Klick: im Auktionshaus öffnen", 0.6, 0.6, 0.6)
+    GameTooltip:AddLine(L["Click: open in the auction house"], 0.6, 0.6, 0.6)
     GameTooltip:Show()
   end)
   row:SetScript("OnLeave", GameTooltip_Hide)
@@ -298,9 +299,9 @@ local function SlotHeader(i, y, slotName, equipped, count)
   row.extra:ClearAllPoints()
   row.extra:SetPoint("LEFT", row.name, "RIGHT", 10, 0)
   row.extra:SetPoint("RIGHT", row, "RIGHT", -90, 0)
-  row.extra:SetText(equipped and ("trägst: " .. equipped) or "Slot ist leer")
+  row.extra:SetText(equipped and (L["wearing: "] .. equipped) or L["slot is empty"])
   row.value:SetWidth(84)
-  row.value:SetText(count == 1 and "1 Angebot" or (count .. " Angebote"))
+  row.value:SetText(count == 1 and L["1 offer"] or (count .. L[" offers"]))
   row.value:SetTextColor(0.6, 0.6, 0.6)
   return Place(row, y, ROW_HEAD)
 end
@@ -387,7 +388,7 @@ local function RenderSlots(multiSpec)
     local hidden = #e.list - shown
     if hidden > 0 or (expanded[slotName] and #e.list > SHOW_ROWS) then
       n = n + 1
-      y = ToggleRow(n, y, hidden > 0 and ("+ %d weitere anzeigen"):format(hidden) or "weniger anzeigen", function()
+      y = ToggleRow(n, y, hidden > 0 and (L["+ show %d more"]):format(hidden) or L["show less"], function()
         expanded[slotName] = not expanded[slotName] or nil
         lastSignature = nil
         Panel:Refresh()
@@ -438,9 +439,9 @@ end
 
 local function RenderShopping(multiSpec)
   local list, total, picked, money = ShoppingList()
-  budgetFrame.sum:SetText(("Vorgemerkt: %d  %s"):format(picked, Money(total)))
-  budgetFrame.money:SetText("Im Beutel: " .. Money(money)
-    .. ((DB().reserve or 0) > 0 and ("  ·  Reserve %dg"):format(DB().reserve) or ""))
+  budgetFrame.sum:SetText((L["Marked: %d  %s"]):format(picked, Money(total)))
+  budgetFrame.money:SetText(L["In your bags: "] .. Money(money)
+    .. ((DB().reserve or 0) > 0 and (L["  ·  Reserve %dg"]):format(DB().reserve) or ""))
   local w = budgetFrame.track:GetWidth() or 1
   local frac = money > 0 and math.min(total / money, 1) or 0
   budgetFrame.fill:SetWidth(math.max(w * frac, 1))
@@ -506,7 +507,7 @@ local function UpdateControls(tags)
     b:SetShown(show)
     if show then
       b.tag = tag
-      b:SetText(tag or "Alle")
+      b:SetText(tag or L["All"])
       StyleToggle(b, spec == tag)
     end
   end
@@ -546,7 +547,7 @@ function Panel:Create(parent)
   if frame.CloseButton then
     frame.CloseButton:SetScript("OnClick", function()
       NS.ClosePanel()
-      print("FGAH: Seitenfenster geschlossen, beim nächsten Öffnen des Auktionshauses ist es wieder da. /fgah panel holt es sofort zurück.")
+      print(L["FGAH: side window closed, it is back the next time you open the auction house. /fgah panel brings it back right away."])
     end)
   end
   frame.Inset:ClearAllPoints()
@@ -554,9 +555,9 @@ function Panel:Create(parent)
   frame.Inset:SetPoint("BOTTOMRIGHT", -6, 34)
 
   -- Ansicht
-  viewButtons.slots = MakeButton(frame, "Je Slot", 120)
+  viewButtons.slots = MakeButton(frame, L["Per slot"], 120)
   viewButtons.slots:SetPoint("TOPLEFT", 12, -30)
-  viewButtons.shop = MakeButton(frame, "Einkaufsliste", 120)
+  viewButtons.shop = MakeButton(frame, L["Shopping list"], 120)
   viewButtons.shop:SetPoint("LEFT", viewButtons.slots, "RIGHT", 4, 0)
   for key, b in pairs(viewButtons) do
     b:SetScript("OnClick", function()
@@ -567,13 +568,13 @@ function Panel:Create(parent)
   end
 
   -- Sortierung "Je Slot"
-  ButtonRow(slotSortButtons, { { "value", "Preis-Leistung", 120 }, { "pct", "Stärke", 90 } }, function(self)
+  ButtonRow(slotSortButtons, { { "value", L["Value"], 120 }, { "pct", L["Strength"], 90 } }, function(self)
     DB().slotSort = self.mode
     lastSignature = nil
     Panel:Refresh()
   end)
   -- Sortierung Einkaufsliste
-  ButtonRow(shopSortButtons, { { "value", "Preis-Leistung", 120 }, { "pct", "Stärke", 90 }, { "slot", "Nach Slot", 90 } },
+  ButtonRow(shopSortButtons, { { "value", L["Value"], 120 }, { "pct", L["Strength"], 90 }, { "slot", L["By slot"], 90 } },
     function(self)
       DB().shopSort = self.mode
       lastSignature = nil
@@ -624,11 +625,11 @@ function Panel:Create(parent)
     end
     return fs
   end
-  colHeader.slot = head("Slot", nil, 28)
-  colHeader.name = head("Angebot", nil, 30)
-  head("Gewinn", COL_GAIN)
-  head("Preis", COL_PRICE)
-  head("pro Gold", COL_VALUE)
+  colHeader.slot = head(L["Slot"], nil, 28)
+  colHeader.name = head(L["Offer"], nil, 30)
+  head(L["Gain"], COL_GAIN)
+  head(L["Price"], COL_PRICE)
+  head(L["per gold"], COL_VALUE)
   local hl = colHeader:CreateTexture(nil, "BORDER")
   hl:SetPoint("BOTTOMLEFT"); hl:SetPoint("BOTTOMRIGHT"); hl:SetHeight(1)
   hl:SetColorTexture(1, 1, 1, 0.12)
@@ -641,7 +642,7 @@ function Panel:Create(parent)
 
   statusText = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
   statusText:SetPoint("BOTTOMLEFT", 14, 12)
-  actionButton = MakeButton(frame, "Nächstes kaufen", 130)
+  actionButton = MakeButton(frame, L["Buy next"], 130)
   actionButton:SetPoint("BOTTOMRIGHT", -10, 7)
   actionButton:SetScript("OnClick", function(self) NS.SelectResult(self.res) end)
 
@@ -693,12 +694,12 @@ function Panel:Refresh()
   local seen = s.done + (s.waiting or 0)
   local txt
   if #NS.upgrades == 0 and seen >= s.total then
-    txt = "Keine Upgrades in dieser Suche"
+    txt = L["No upgrades in this search"]
   else
-    txt = ("%d Upgrades in %d Slots"):format(#NS.upgrades, view == "shop" and #BySlot(nil, "value") or count)
+    txt = (L["%d upgrades in %d slots"]):format(#NS.upgrades, view == "shop" and #BySlot(nil, "value") or count)
   end
-  if seen < s.total then txt = txt .. (" · prüfe %d/%d"):format(seen, s.total) end
-  if (s.waiting or 0) > 0 then txt = txt .. (" · %d mit Affix offen"):format(s.waiting) end
+  if seen < s.total then txt = txt .. (L[" · checking %d/%d"]):format(seen, s.total) end
+  if (s.waiting or 0) > 0 then txt = txt .. (L[" · %d with affix pending"]):format(s.waiting) end
   statusText:SetText(txt)
   -- fehlten Item-Daten, beim naechsten Tick (0,25 s) erneut zeichnen
   if pendingInfo then lastSignature = nil end

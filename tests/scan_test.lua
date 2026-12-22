@@ -110,7 +110,9 @@ AuctionHouseFrame = {
   HookScript = function(_, what, fn) if what == "OnUpdate" then onUpdate = fn end end,
 }
 
+GetLocale = function() return "enUS" end
 local NS = {}
+assert(loadfile("Locale.lua"))("ForeverGearAH", NS)
 assert(loadfile(addonFile))("ForeverGearAH", NS)
 eventFrame(nil, "ADDON_LOADED", "ForeverGearAH")
 eventFrame(nil, "AUCTION_HOUSE_SHOW")

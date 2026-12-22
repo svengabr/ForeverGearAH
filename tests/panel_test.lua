@@ -52,6 +52,7 @@ C_Item = {
   GetItemInfoInstant = function(id) if id == 1 then return id, "", "", "INVTYPE_2HWEAPON", 0, 2 end return id, "", "", "", 0, 0 end,
 }
 local results = {}
+GetLocale = function() return "enUS" end
 C_AuctionHouse = {
   GetBrowseResults = function() return results end,
   HasFullBrowseResults = function() return true end,
@@ -77,6 +78,7 @@ local function Login(db)
   AuctionHouseFrame.CategoriesList = {}
   AuctionHouseFrame:Hide()
   local NS = {}
+  assert(loadfile("Locale.lua"))("ForeverGearAH", NS)
   assert(loadfile(mainFile))("ForeverGearAH", NS)
   assert(loadfile(panelFile))("ForeverGearAH", NS)
   events(nil, "ADDON_LOADED", "ForeverGearAH")
@@ -101,16 +103,16 @@ Search(POTION); Search(GEAR); check(not Visible(), "X holds across searches of t
 CloseAH(); OpenAH(); Search(GEAR); check(Visible(), "the window is back at the next visit after X")
 
 -- 3. X, then the command in the same visit
-ClickX(); check(Slash():find("Seitenfenster an", 1, true), "the command says on after X")
+ClickX(); check(Slash():find("side window on", 1, true), "the command says on after X")
 check(Visible(), "the command brings the window back after X")
 
 -- 4. typed to open the window before any search: must not turn it off
 Login(nil); OpenAH()
-check(Slash():find("Suche", 1, true), "the command says the window needs a search")
+check(Slash():find("after a search", 1, true), "the command says the window needs a search")
 Search(GEAR); check(Visible(), "the command before a search keeps the window on")
 
 -- 5. a visible window can still be turned off for good
-check(Slash():find("Seitenfenster aus", 1, true), "the command says off")
+check(Slash():find("side window off", 1, true), "the command says off")
 check(not Visible(), "the command hides a visible window")
 CloseAH(); Login(ForeverGearAHDB); OpenAH(); Search(GEAR)
 check(not Visible(), "turned off by command stays off after a login")
