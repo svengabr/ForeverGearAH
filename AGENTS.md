@@ -45,6 +45,9 @@ In-game behavior can only be checked in the client; say so honestly.
 
 - **Scan test:** `luajit tests/scan_test.lua ForeverGearAH.lua <klein|gross|wiederholen>` runs the scan queue with
   stubbed WoW APIs (also in CI). Extend it when touching `Evaluate`, `Rerank`, `ScanQueue` or the search repeat.
+- **Tooltip test:** `luajit tests/tooltip_test.lua ForeverGearAH.lua` reads ForeverGear's lines in both known layouts and
+  with every tooltip setting that could hide them (also in CI). A new ForeverGear tooltip option goes into
+  `TIP_SETTINGS` and into this test.
 - **Shots test:** `luajit tests/shots_test.lua Shots.lua` runs `/fgah shots` with stubbed frames and timers (also in
   CI): one picture per entry of `SHOTS`, everything put back afterwards and when the auction house closes mid-run.
 - **Panel test:** `luajit tests/panel_test.lua ForeverGearAH.lua ForeverGearAH_Panel.lua` checks when the side window

@@ -22,6 +22,7 @@ jobs:
           for scenario in klein gross wiederholen; do
             luajit tests/scan_test.lua ForeverGearAH.lua "$scenario"
           done
+          luajit tests/tooltip_test.lua ForeverGearAH.lua
           luajit tests/shots_test.lua Shots.lua
           luajit tests/panel_test.lua ForeverGearAH.lua ForeverGearAH_Panel.lua
           luajit tests/locale_test.lua

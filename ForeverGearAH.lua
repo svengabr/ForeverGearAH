@@ -6,6 +6,7 @@
 -- hinein, und wir lesen sie aus. Waehrend des Scans schalten wir ForeverGear
 -- kurz auf das Kompaktformat, das je Profil eine Zeile liefert:
 --   * "Wildheit DPS • +12.3%"  (gruen = Upgrade laut ForeverGear)
+--     (since ForeverGear 2.0.21 the value sits in the right column)
 --
 -- Achtung (ForeverGear >= 1.5.9): Tooltips, deren Name "scan" oder "hidden"
 -- enthaelt oder deren Owner fehlt/UIParent ist, werden von ForeverGear
@@ -76,16 +77,26 @@ end
 local TIP_NAME = "ForeverGearAHProbeTip" -- kein "scan"/"hidden" im Namen, s.o.
 local scanTip = CreateFrame("GameTooltip", TIP_NAME, nil, "GameTooltipTemplate")
 
--- Fuellt scanTip ueber fill(), waehrend ForeverGear im Kompaktformat mit
--- Profilnamen rendert. Die Einstellungen werden sofort zurueckgesetzt, der
--- Spieler bekommt davon nichts mit.
+-- Fills scanTip via fill() while ForeverGear renders in the one format we can
+-- read. Every ForeverGear setting that changes or hides those lines is
+-- overridden, so the result never depends on the player's tooltip options.
+-- They are put back right away, the player does not notice.
+local COMPACT_OPTIONS = { raw = false, percent = true, equipped = false }
+local TIP_SETTINGS = {
+  tooltipEnabled = true,
+  compactTooltip = true,
+  showTooltipProfile = true,
+  -- stored per character name: answer every name with the same options
+  compactScoreOptions = setmetatable({}, { __index = function() return COMPACT_OPTIONS end }),
+}
+
 local function WithCompactTooltip(fill)
   local db = _G.ForeverGearDB
   if type(db) ~= "table" then return pcall(fill) end
-  local oldCompact, oldProfile = db.compactTooltip, db.showTooltipProfile
-  db.compactTooltip, db.showTooltipProfile = true, true
+  local old = {}
+  for key, value in pairs(TIP_SETTINGS) do old[key] = db[key]; db[key] = value end
   local ok, err = pcall(fill)
-  db.compactTooltip, db.showTooltipProfile = oldCompact, oldProfile
+  for key in pairs(TIP_SETTINGS) do db[key] = old[key] end
   return ok, err
 end
 
@@ -103,6 +114,11 @@ local function ReadScanTip()
     local raw = l and l:GetText() or ""
     local label, value = raw:match("^(.-)" .. BULLET .. "(.*)$")
     if label and value then
+      -- ForeverGear >= 2.0.21 puts the value into the right column
+      if not Strip(value):find("%S") then
+        local r = _G[TIP_NAME .. "TextRight" .. i]
+        value = r and r:GetText() or ""
+      end
       local text = Strip(value)
       local pct = tonumber(text:match("([%+%-][%d%.]+)%%"))
       if not pct then
