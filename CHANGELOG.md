@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.1
 
 - Fixed: no upgrades were found with current ForeverGear versions, which show the result in a different place in the tooltip.
 - Fixed: the upgrades no longer depend on ForeverGear's tooltip settings. They are found even with its tooltip or the percentages turned off.
